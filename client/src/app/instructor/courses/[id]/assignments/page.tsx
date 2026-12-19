@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { useParams } from "next/navigation";
-import Loader from "@/components/Loader";
+import Loader from "@/components/layout/Loader";
 import {
   useCreateAssignmentMutation,
   useDeleteAssignmentMutation,

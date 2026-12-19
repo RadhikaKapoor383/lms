@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import Loader from "@/components/Loader";
-import StarRating from "@/components/StarRating";
+import Loader from "@/components/layout/Loader";
+import StarRating from "@/components/course/StarRating";
 import {
   useGetInstructorReviewsQuery,
   useReplyToReviewMutation,

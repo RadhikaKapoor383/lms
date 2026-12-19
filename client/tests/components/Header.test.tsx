@@ -13,9 +13,9 @@ vi.mock("next/link", () => ({
 vi.mock("next-themes", () => ({ useTheme: () => ({ theme: "light", setTheme: vi.fn() }) }));
 vi.mock("@/hooks/redux", () => ({ useAppSelector: () => ({ user: null }) }));
 vi.mock("@/redux/features/auth/authApi", () => ({ useLazyLogOutQuery: () => [vi.fn()] }));
-vi.mock("../../src/components/NotificationBell", () => ({ default: () => null }));
+vi.mock("../../src/components/layout/NotificationBell", () => ({ default: () => null }));
 
-import Header from "../../src/components/Header";
+import Header from "../../src/components/layout/Header";
 
 describe("Header on a phone", () => {
   it("opens and closes the full-screen menu with the button and Escape", () => {

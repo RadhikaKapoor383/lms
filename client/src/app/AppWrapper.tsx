@@ -1,8 +1,8 @@
 "use client";
 
 import { useLoadUserQuery } from "@/redux/features/auth/authApi";
-import SessionGuard from "@/components/SessionGuard";
-import SplashScreen from "@/components/SplashScreen";
+import SessionGuard from "@/components/auth/SessionGuard";
+import SplashScreen from "@/components/layout/SplashScreen";
 import StampFilter from "@/components/ledger/StampFilter";
 
 export function AppWrapper({ children }: { children: React.ReactNode }) {

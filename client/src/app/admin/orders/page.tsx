@@ -1,6 +1,6 @@
 "use client";
 
-import Loader from "@/components/Loader";
+import Loader from "@/components/layout/Loader";
 import { useGetAllOrdersAdminQuery } from "@/redux/features/orders/ordersApi";
 
 export default function AdminOrdersPage() {

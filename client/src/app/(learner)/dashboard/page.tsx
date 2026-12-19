@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import Loader from "@/components/Loader";
-import StudentInsights from "@/components/StudentInsights";
-import RoleProtected from "@/components/RoleProtected";
+import Loader from "@/components/layout/Loader";
+import StudentInsights from "@/components/dashboard/StudentInsights";
+import RoleProtected from "@/components/auth/RoleProtected";
 import { useGetMyEnrollmentsQuery } from "@/redux/features/enrollment/enrollmentApi";
 import { useGetMyAssignmentsQuery } from "@/redux/features/assignments/assignmentsApi";
 import { useGetMyAnnouncementsQuery } from "@/redux/features/announcements/announcementsApi";

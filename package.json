@@ -1,0 +1,16 @@
+{
+  "name": "lms",
+  "private": true,
+  "description": "Learning Management System - convenience scripts for the client, server and e2e projects (each keeps its own package.json and lock file).",
+  "scripts": {
+    "install:all": "npm --prefix server install && npm --prefix client install && npm --prefix e2e install",
+    "dev": "concurrently -n server,client -c blue,green \"npm --prefix server run dev\" \"npm --prefix client run dev\"",
+    "build": "npm --prefix server run build && npm --prefix client run build",
+    "typecheck": "npm --prefix server run typecheck && npm --prefix client run typecheck",
+    "test": "npm --prefix server test && npm --prefix client test",
+    "db:up": "docker compose up -d"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import Loader from "@/components/Loader";
+import Loader from "@/components/layout/Loader";
 import { useGetInstructorDetailQuery } from "@/redux/features/admin/adminApi";
 import { timeAgo } from "@/utils/notifications";
 

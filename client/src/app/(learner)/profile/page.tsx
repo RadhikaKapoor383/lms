@@ -8,8 +8,8 @@ import {
   useUpdatePasswordMutation,
   useUpdateProfileMutation,
 } from "@/redux/features/users/usersApi";
-import PasswordInput from "@/components/PasswordInput";
-import ProfileSummary from "@/components/ProfileSummary";
+import PasswordInput from "@/components/auth/PasswordInput";
+import ProfileSummary from "@/components/dashboard/ProfileSummary";
 
 export default function ProfilePage() {
   const { user } = useAppSelector((state) => state.auth);

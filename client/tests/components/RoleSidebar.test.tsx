@@ -11,7 +11,7 @@ vi.mock("next/link", () => ({
   ),
 }));
 
-import AdminSidebar from "../../src/components/AdminSidebar";
+import AdminSidebar from "../../src/components/layout/AdminSidebar";
 
 describe("Admin / instructor sidebar on a phone", () => {
   it("starts folded behind a Menu button, which opens and closes it", () => {

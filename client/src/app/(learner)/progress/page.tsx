@@ -2,9 +2,9 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import Loader from "@/components/Loader";
-import RoleProtected from "@/components/RoleProtected";
-import { BarCard, ProgressBar, Tile } from "@/components/analytics";
+import Loader from "@/components/layout/Loader";
+import RoleProtected from "@/components/auth/RoleProtected";
+import { BarCard, ProgressBar, Tile } from "@/components/dashboard/analytics";
 import ActivityHeatmap from "@/components/ledger/ActivityHeatmap";
 import CompletedStamp from "@/components/ledger/CompletedStamp";
 import EmptyLedger from "@/components/ledger/EmptyLedger";

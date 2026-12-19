@@ -1,5 +1,5 @@
 import { Request } from "express";
-import AuditLogModel from "../models/auditLog.model";
+import AuditLogModel from "../modules/admin/auditLog.model";
 
 // Fire-and-forget: logging failures should never break the actual request.
 // Called from admin-only controller actions after the real work succeeds.

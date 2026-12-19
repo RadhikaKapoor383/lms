@@ -9,7 +9,7 @@ vi.mock("next/link", () => ({
   ),
 }));
 
-import CourseCard from "../../src/components/CourseCard";
+import CourseCard from "../../src/components/course/CourseCard";
 
 const base = { _id: "c1", name: "Course", description: "", level: "Beginner", price: 10 };
 

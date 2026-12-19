@@ -14,7 +14,7 @@
 
 ## Build for production
 
-`npm run build` compiles TypeScript to `dist/` and copies the EJS mail templates alongside it, then `npm start` runs the compiled server.
+`npm run build` compiles TypeScript to `dist/`, then `npm start` runs the compiled server. The EJS mail templates stay in `templates/mails/` and are read from there at runtime, so deploy the whole `server/` folder (not just `dist/`).
 
 ## API overview
 

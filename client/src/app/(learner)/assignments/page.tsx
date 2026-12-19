@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import Loader from "@/components/Loader";
-import RoleProtected from "@/components/RoleProtected";
+import Loader from "@/components/layout/Loader";
+import RoleProtected from "@/components/auth/RoleProtected";
 import { useGetMyAssignmentsQuery } from "@/redux/features/assignments/assignmentsApi";
 
 const fmt = (d: string) => new Date(d).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" });

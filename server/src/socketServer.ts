@@ -1,7 +1,7 @@
 import type { Server as HttpServer } from "http";
 import { Server } from "socket.io";
 import { setRealtime, userRoom } from "./utils/realtime";
-import { socketUserId } from "./services/socketAuth.service";
+import { socketUserId } from "./modules/notification/socketAuth.service";
 
 // Real-time pushes (new notifications) over Socket.io. Each signed-in browser
 // joins its own room, "user:<id>"; nothing is ever sent to everyone. The login

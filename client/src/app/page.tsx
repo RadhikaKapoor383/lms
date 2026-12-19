@@ -1,15 +1,15 @@
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
-import Hero from "@/components/Hero";
-import CourseList from "@/components/CourseList";
-import AnnouncementBar from "@/components/AnnouncementBar";
-import FeatureGrid, { type Feature } from "@/components/FeatureGrid";
-import Steps, { type Step } from "@/components/Steps";
-import FinalCta from "@/components/FinalCta";
-import Marquee from "@/components/Marquee";
-import ProgressPreview from "@/components/ProgressPreview";
-import FaqTeaser from "@/components/FaqTeaser";
-import Reveal from "@/components/Reveal";
+import Header from "@/components/layout/Header";
+import Footer from "@/components/layout/Footer";
+import Hero from "@/components/landing/Hero";
+import CourseList from "@/components/course/CourseList";
+import AnnouncementBar from "@/components/layout/AnnouncementBar";
+import FeatureGrid, { type Feature } from "@/components/landing/FeatureGrid";
+import Steps, { type Step } from "@/components/landing/Steps";
+import FinalCta from "@/components/landing/FinalCta";
+import Marquee from "@/components/landing/Marquee";
+import ProgressPreview from "@/components/dashboard/ProgressPreview";
+import FaqTeaser from "@/components/landing/FaqTeaser";
+import Reveal from "@/components/landing/Reveal";
 
 const features: Feature[] = [
   {

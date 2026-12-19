@@ -1,4 +1,4 @@
-import CourseSearch from "@/components/CourseSearch";
+import CourseSearch from "@/components/course/CourseSearch";
 
 export default function CoursesPage() {
   return (

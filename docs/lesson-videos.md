@@ -1,0 +1,4 @@
+# Lesson videos
+
+Besides a video link (YouTube, Vimeo, an .mp4 address), a saved lesson can have an **uploaded video file** (Edit course → the lesson → Upload video). It goes from the browser straight to Cloudinary in 20 MB pieces, signed by the server and stored privately; the server checks the result before attaching it. Students get a link that works only for them, for that lesson, for two hours; the server checks their access on every request and streams the video (seeking works). Removing the lesson or the course deletes the video from storage.
+Settings in `server/.env` (all optional): `VIDEO_MAX_MB` (default 500), `VIDEO_MAX_MINUTES` (240), `VIDEO_LINK_MINUTES` (120), `VIDEO_TOKEN_SECRET` (defaults to one derived from `ACCESS_TOKEN`). Your Cloudinary plan's own upload limits also apply (the free plan allows 100 MB per video).

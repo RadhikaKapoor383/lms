@@ -7,7 +7,7 @@ vi.mock("@/redux/features/courses/coursesApi", () => ({
   useUpdateCompletionRulesMutation: () => [(arg: any) => ({ unwrap: () => api.save(arg) }), { isLoading: false }],
 }));
 
-import CompletionRulesForm from "../../src/components/CompletionRulesForm";
+import CompletionRulesForm from "../../src/components/course/CompletionRulesForm";
 
 beforeEach(() => {
   api.data = {

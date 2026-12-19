@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import Loader from "@/components/Loader";
+import Loader from "@/components/layout/Loader";
 import { useGetInstructorDiscussionsQuery } from "@/redux/features/discussions/discussionsApi";
 import { timeAgo } from "@/utils/notifications";
 

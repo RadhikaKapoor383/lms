@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import Loader from "@/components/Loader";
-import InstructorInsights from "@/components/InstructorInsights";
+import Loader from "@/components/layout/Loader";
+import InstructorInsights from "@/components/dashboard/InstructorInsights";
 import { useState } from "react";
 import {
   useGetInstructorCoursesQuery,

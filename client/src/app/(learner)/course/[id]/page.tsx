@@ -1,9 +1,9 @@
 "use client";
 
-import StarRating from "@/components/StarRating";
+import StarRating from "@/components/course/StarRating";
 import { useParams, useRouter } from "next/navigation";
 import { useState } from "react";
-import Loader from "@/components/Loader";
+import Loader from "@/components/layout/Loader";
 import { useGetCourseDetailsQuery } from "@/redux/features/courses/coursesApi";
 import { useCreateOrderMutation } from "@/redux/features/orders/ordersApi";
 import {

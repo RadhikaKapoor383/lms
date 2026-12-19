@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Loader from "@/components/Loader";
+import Loader from "@/components/layout/Loader";
 import { useGetSettingsQuery, useUpdateSettingsMutation } from "@/redux/features/admin/adminApi";
 
 const Toggle = ({

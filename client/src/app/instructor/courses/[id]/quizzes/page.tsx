@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useState } from "react";
-import Loader from "@/components/Loader";
+import Loader from "@/components/layout/Loader";
 import {
   useCreateQuizMutation,
   useDeleteQuizMutation,

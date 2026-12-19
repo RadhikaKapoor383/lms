@@ -6,7 +6,7 @@ vi.mock("@/redux/features/announcements/announcementsApi", () => ({
   useGetAnnouncementsQuery: () => ({ data: { announcements: api.announcements } }),
 }));
 
-import AnnouncementBar from "../../src/components/AnnouncementBar";
+import AnnouncementBar from "../../src/components/layout/AnnouncementBar";
 
 const KEY = "ledger:dismissed-announcement";
 const maintenance = { _id: "a1", title: "Scheduled maintenance", message: "Sunday night." };

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useState } from "react";
-import Loader from "@/components/Loader";
+import Loader from "@/components/layout/Loader";
 import { useGetCourseMaterialsQuery } from "@/redux/features/materials/materialsApi";
 import { useGetCourseContentQuery } from "@/redux/features/courses/coursesApi";
 import { downloadMaterial, formatFileSize } from "@/utils/downloadMaterial";

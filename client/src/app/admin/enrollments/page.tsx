@@ -1,6 +1,6 @@
 "use client";
 
-import Loader from "@/components/Loader";
+import Loader from "@/components/layout/Loader";
 import { useGetAllEnrollmentsAdminQuery } from "@/redux/features/enrollment/enrollmentApi";
 
 const statusBadgeClass: Record<string, string> = {

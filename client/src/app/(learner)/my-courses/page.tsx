@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import Loader from "@/components/Loader";
-import RoleProtected from "@/components/RoleProtected";
+import Loader from "@/components/layout/Loader";
+import RoleProtected from "@/components/auth/RoleProtected";
 import CompletedStamp from "@/components/ledger/CompletedStamp";
 import { useGetMyEnrollmentsQuery } from "@/redux/features/enrollment/enrollmentApi";
 

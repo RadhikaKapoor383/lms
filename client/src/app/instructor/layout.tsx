@@ -1,7 +1,7 @@
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
-import InstructorSidebar from "@/components/InstructorSidebar";
-import RoleProtected from "@/components/RoleProtected";
+import Header from "@/components/layout/Header";
+import Footer from "@/components/layout/Footer";
+import InstructorSidebar from "@/components/layout/InstructorSidebar";
+import RoleProtected from "@/components/auth/RoleProtected";
 
 export default function InstructorLayout({
   children,

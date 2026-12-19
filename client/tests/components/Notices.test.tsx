@@ -8,8 +8,8 @@ vi.mock("next/link", () => ({
     </a>
   ),
 }));
-vi.mock("../../src/components/Header", () => ({ default: () => <header>header</header> }));
-vi.mock("../../src/components/Footer", () => ({ default: () => <footer>footer</footer> }));
+vi.mock("../../src/components/layout/Header", () => ({ default: () => <header>header</header> }));
+vi.mock("../../src/components/layout/Footer", () => ({ default: () => <footer>footer</footer> }));
 
 import NotFound from "../../src/app/not-found";
 import ErrorPage from "../../src/app/error";

@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { act, render, screen } from "@testing-library/react";
-import SplashScreen from "../../src/components/SplashScreen";
+import SplashScreen from "../../src/components/layout/SplashScreen";
 
 const SEEN_KEY = "ledger:splash-seen";
 

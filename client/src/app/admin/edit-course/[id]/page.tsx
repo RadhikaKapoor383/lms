@@ -2,8 +2,8 @@
 
 import { useParams, useRouter } from "next/navigation";
 import { useState } from "react";
-import Loader from "@/components/Loader";
-import CourseForm, { CourseFormValues } from "@/components/CourseForm";
+import Loader from "@/components/layout/Loader";
+import CourseForm, { CourseFormValues } from "@/components/course/CourseForm";
 import { departmentId } from "@/utils/courseMeta";
 import {
   useEditCourseMutation,

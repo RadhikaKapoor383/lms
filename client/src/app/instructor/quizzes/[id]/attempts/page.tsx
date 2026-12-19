@@ -1,7 +1,7 @@
 "use client";
 
 import { useParams } from "next/navigation";
-import Loader from "@/components/Loader";
+import Loader from "@/components/layout/Loader";
 import { useGetQuizAttemptsQuery } from "@/redux/features/quizzes/quizzesApi";
 
 export default function QuizAttemptsPage() {

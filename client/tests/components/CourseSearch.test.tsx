@@ -22,7 +22,7 @@ vi.mock("next/link", () => ({
   ),
 }));
 
-import CourseSearch from "../../src/components/CourseSearch";
+import CourseSearch from "../../src/components/course/CourseSearch";
 
 const lastParams = () => api.searchCalls[api.searchCalls.length - 1];
 

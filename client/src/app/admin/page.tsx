@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import Loader from "@/components/Loader";
-import { Tile } from "@/components/analytics";
+import Loader from "@/components/layout/Loader";
+import { Tile } from "@/components/dashboard/analytics";
 import { useGetAdminDashboardQuery } from "@/redux/features/dashboard/dashboardApi";
 import { timeAgo } from "@/utils/notifications";
 

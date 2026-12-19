@@ -1,7 +1,7 @@
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
-import AdminSidebar from "@/components/AdminSidebar";
-import AdminProtected from "@/components/AdminProtected";
+import Header from "@/components/layout/Header";
+import Footer from "@/components/layout/Footer";
+import AdminSidebar from "@/components/layout/AdminSidebar";
+import AdminProtected from "@/components/auth/AdminProtected";
 
 export default function AdminLayout({
   children,

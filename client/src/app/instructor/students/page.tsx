@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import Loader from "@/components/Loader";
+import Loader from "@/components/layout/Loader";
 import { useGetInstructorCoursesQuery } from "@/redux/features/courses/coursesApi";
 import { useGetInstructorStudentsQuery } from "@/redux/features/instructor/instructorListsApi";
 import { timeAgo } from "@/utils/timeAgo";

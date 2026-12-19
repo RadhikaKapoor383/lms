@@ -4,11 +4,11 @@ import ErrorHandler from "../utils/ErrorHandler";
 import jwt, { JwtPayload } from "jsonwebtoken";
 import { redis } from "../utils/redis";
 import mongoose from "mongoose";
-import CourseModel from "../models/course.model";
-import AssignmentModel from "../models/assignment.model";
-import QuizModel from "../models/quiz.model";
-import { getPermission, isAllowed } from "../services/permissions.service";
-import { loadDeniedPermissions } from "../services/rolePermissionsStore.service";
+import CourseModel from "../modules/course/course.model";
+import AssignmentModel from "../modules/assignment/assignment.model";
+import QuizModel from "../modules/quiz/quiz.model";
+import { getPermission, isAllowed } from "../modules/permissions/permissions.service";
+import { loadDeniedPermissions } from "../modules/permissions/rolePermissionsStore.service";
 import {
   endSession,
   getSessionLimits,

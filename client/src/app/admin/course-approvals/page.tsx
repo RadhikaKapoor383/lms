@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import Loader from "@/components/Loader";
+import Loader from "@/components/layout/Loader";
 import { useGetCourseApprovalsQuery } from "@/redux/features/admin/adminApi";
 import { useUpdateCourseStatusMutation } from "@/redux/features/courses/coursesApi";
 import { timeAgo } from "@/utils/notifications";

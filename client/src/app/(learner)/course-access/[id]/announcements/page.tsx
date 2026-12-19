@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import Loader from "@/components/Loader";
+import Loader from "@/components/layout/Loader";
 import { useGetCourseAnnouncementsQuery } from "@/redux/features/announcements/announcementsApi";
 
 export default function CourseAnnouncementsStudentPage() {

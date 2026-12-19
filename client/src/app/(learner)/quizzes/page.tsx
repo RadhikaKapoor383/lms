@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import Loader from "@/components/Loader";
-import RoleProtected from "@/components/RoleProtected";
+import Loader from "@/components/layout/Loader";
+import RoleProtected from "@/components/auth/RoleProtected";
 import { useGetMyQuizzesQuery } from "@/redux/features/quizzes/quizzesApi";
 
 const STATUS: Record<string, { label: string; className: string }> = {

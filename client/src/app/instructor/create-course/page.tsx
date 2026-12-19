@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import CourseForm, { CourseFormValues } from "@/components/CourseForm";
+import CourseForm, { CourseFormValues } from "@/components/course/CourseForm";
 import { useCreateCourseMutation } from "@/redux/features/courses/coursesApi";
 
 export default function InstructorCreateCoursePage() {

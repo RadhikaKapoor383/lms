@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import Loader from "@/components/Loader";
+import Loader from "@/components/layout/Loader";
 import { useGetInstructorQuizzesQuery } from "@/redux/features/instructor/instructorListsApi";
 
 const pct = (v: number | null) => (v === null ? "-" : `${Math.round(v)}%`);

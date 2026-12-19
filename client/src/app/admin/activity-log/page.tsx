@@ -1,6 +1,6 @@
 "use client";
 
-import Loader from "@/components/Loader";
+import Loader from "@/components/layout/Loader";
 import { useGetAuditLogsQuery } from "@/redux/features/auditLog/auditLogApi";
 
 const actionLabels: Record<string, string> = {

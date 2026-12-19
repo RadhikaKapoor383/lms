@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import Loader from "@/components/Loader";
-import { COURSE_STATUSES } from "@/components/CourseForm";
+import Loader from "@/components/layout/Loader";
+import { COURSE_STATUSES } from "@/constants/course";
 import {
   useAssignCourseInstructorMutation,
   useGetInstructorsQuery,

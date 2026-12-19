@@ -2,8 +2,8 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import Loader from "@/components/Loader";
-import RoleProtected from "@/components/RoleProtected";
+import Loader from "@/components/layout/Loader";
+import RoleProtected from "@/components/auth/RoleProtected";
 import {
   useGetMyNotificationsQuery,
   useMarkAllNotificationsReadMutation,

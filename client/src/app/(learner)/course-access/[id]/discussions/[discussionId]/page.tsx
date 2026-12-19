@@ -3,8 +3,8 @@
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useState } from "react";
-import Loader from "@/components/Loader";
-import ReportButton from "@/components/ReportButton";
+import Loader from "@/components/layout/Loader";
+import ReportButton from "@/components/course/ReportButton";
 import { useAppSelector } from "@/hooks/redux";
 import {
   useAddDiscussionReplyMutation,

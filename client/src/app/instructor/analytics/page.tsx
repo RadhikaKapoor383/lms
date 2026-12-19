@@ -1,7 +1,7 @@
 "use client";
 
-import Loader from "@/components/Loader";
-import { BarCard, CoursePerformanceTable, Tile } from "@/components/analytics";
+import Loader from "@/components/layout/Loader";
+import { BarCard, CoursePerformanceTable, Tile } from "@/components/dashboard/analytics";
 import { useGetInstructorAnalyticsQuery } from "@/redux/features/dashboard/dashboardApi";
 
 export default function InstructorAnalyticsPage() {

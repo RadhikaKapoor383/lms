@@ -5,19 +5,19 @@
   "main": "dist/server.js",
   "scripts": {
     "dev": "ts-node-dev --respawn --transpile-only src/server.ts",
-    "seed": "ts-node-dev --transpile-only src/seed.ts",
-    "migrate:roles": "ts-node-dev --transpile-only src/migrate-roles.ts",
-    "migrate:enrollments": "ts-node-dev --transpile-only src/migrate-enrollments.ts",
-    "migrate:categories": "ts-node-dev --transpile-only src/migrate-categories.ts",
-    "migrate:modules": "ts-node-dev --transpile-only src/migrate-modules-lessons.ts",
-    "migrate:certificates": "ts-node-dev --transpile-only src/migrate-certificates.ts",
-    "migrate:lesson-questions": "ts-node-dev --transpile-only src/migrate-lesson-questions.ts",
-    "build": "tsc && cp -r src/mails dist/mails",
+    "seed": "ts-node-dev --transpile-only src/scripts/seed/seed.ts",
+    "migrate:roles": "ts-node-dev --transpile-only src/scripts/migrations/roles.ts",
+    "migrate:enrollments": "ts-node-dev --transpile-only src/scripts/migrations/enrollments.ts",
+    "migrate:categories": "ts-node-dev --transpile-only src/scripts/migrations/categories.ts",
+    "migrate:modules": "ts-node-dev --transpile-only src/scripts/migrations/modules-lessons.ts",
+    "migrate:certificates": "ts-node-dev --transpile-only src/scripts/migrations/certificates.ts",
+    "migrate:lesson-questions": "ts-node-dev --transpile-only src/scripts/migrations/lesson-questions.ts",
+    "build": "tsc",
     "start": "node dist/server.js",
     "test": "vitest run",
     "test:api": "vitest run --config vitest.api.config.ts",
     "typecheck": "tsc --noEmit",
-    "seed:stats": "ts-node-dev --transpile-only src/seedStats.ts"
+    "seed:stats": "ts-node-dev --transpile-only src/scripts/seed/seedStats.ts"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",

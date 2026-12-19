@@ -16,7 +16,7 @@ vi.mock("@/redux/features/departments/departmentsApi", () => ({
   }),
 }));
 
-import CourseForm from "../../src/components/CourseForm";
+import CourseForm from "../../src/components/course/CourseForm";
 
 const submit = (container: HTMLElement) => fireEvent.submit(container.querySelector("form")!);
 

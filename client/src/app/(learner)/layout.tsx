@@ -1,4 +1,4 @@
-import LearnerShell from "@/components/LearnerShell";
+import LearnerShell from "@/components/layout/LearnerShell";
 
 // Every page in this folder gets the same frame. A student sees the student
 // sidebar next to the page; everyone else sees the plain navbar + footer.

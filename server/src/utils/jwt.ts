@@ -1,6 +1,6 @@
 import { Response } from "express";
 import jwt from "jsonwebtoken";
-import { IUser } from "../models/user.model";
+import { IUser } from "../modules/user/user.model";
 import { redis } from "./redis";
 import { getSessionLimits, newRefreshId, secondsUntilMax, startRefreshChain, startSession } from "./session";
 import dotenv from "dotenv";

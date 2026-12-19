@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import Loader from "@/components/Loader";
-import RoleProtected from "@/components/RoleProtected";
+import Loader from "@/components/layout/Loader";
+import RoleProtected from "@/components/auth/RoleProtected";
 import { useGetMyCertificatesQuery } from "@/redux/features/certificates/certificatesApi";
 
 function MyCertificatesContent() {

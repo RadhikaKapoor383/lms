@@ -1,7 +1,7 @@
 "use client";
 
 import { useParams } from "next/navigation";
-import CompletionRulesForm from "@/components/CompletionRulesForm";
+import CompletionRulesForm from "@/components/course/CompletionRulesForm";
 
 export default function CourseCompletionRulesPage() {
   const params = useParams();
