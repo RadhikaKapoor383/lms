@@ -8,9 +8,19 @@
     "build": "npm --prefix server run build && npm --prefix client run build",
     "typecheck": "npm --prefix server run typecheck && npm --prefix client run typecheck",
     "test": "npm --prefix server test && npm --prefix client test",
-    "db:up": "docker compose up -d"
+    "db:up": "docker compose up -d",
+    "prepare": "husky",
+    "lint": "npm --prefix server run lint && npm --prefix client run lint",
+    "format": "prettier --write \"server/src/**/*.ts\" \"client/src/**/*.{ts,tsx}\"",
+    "format:check": "prettier --check \"server/src/**/*.ts\" \"client/src/**/*.{ts,tsx}\""
   },
   "devDependencies": {
-    "concurrently": "^9.1.0"
+    "concurrently": "^9.1.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^15.5.2",
+    "prettier": "^3.10.3"
+  },
+  "engines": {
+    "node": ">=20"
   }
 }

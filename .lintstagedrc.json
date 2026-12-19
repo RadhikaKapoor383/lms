@@ -1,0 +1,1 @@
+{ "*.{md,json,yml,yaml}": "prettier --write" }

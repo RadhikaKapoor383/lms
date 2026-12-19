@@ -103,7 +103,7 @@ export const setUserApproval = CatchAsyncError(
       logActivity(
         req,
         approve ? "user.approve" : "user.reject",
-        `${approve ? "Approved" : "Rejected"} student \"${user.name}\" (${user.email})`,
+        `${approve ? "Approved" : "Rejected"} student "${user.name}" (${user.email})`,
         { targetUserId: id }
       );
 

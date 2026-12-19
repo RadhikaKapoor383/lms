@@ -1,5 +1,12 @@
 # Backend route groups
 
+## Health
+
+- `GET /health` - `200 {"status":"ok","checks":{"mongo":"up","redis":"up"},"uptimeSeconds":N}` when MongoDB and Redis both answer; `503` with `"status":"degraded"` and the failing check marked `"down"` otherwise. Point load balancers and uptime monitors here.
+- `GET /test` - plain liveness check that does not touch the databases.
+
+## Routes
+
 The server mounts routes under `/api/v1` for:
 - users
 - courses

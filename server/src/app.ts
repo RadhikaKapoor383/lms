@@ -7,6 +7,9 @@ import dotenv from "dotenv";
 dotenv.config();
 
 import { ErrorMiddleware } from "./middleware/error";
+import mongoose from "mongoose";
+import { redis } from "./utils/redis";
+import { buildHealth, healthStatusCode, isMongoConnected, withTimeout } from "./utils/health";
 import userRouter from "./modules/user/user.route";
 import courseRouter from "./modules/course/course.route";
 import orderRouter from "./modules/enrollment/order.route";
@@ -103,6 +106,16 @@ app.use(
   materialRouter,
   instructorListsRouter
 );
+
+// health check for load balancers / uptime monitors: 200 when MongoDB and Redis answer, else 503
+app.get("/health", async (req: Request, res: Response) => {
+  const redisUp = await withTimeout(
+    redis.ping().then((pong) => pong === "PONG"),
+    1500
+  );
+  const report = buildHealth(isMongoConnected(mongoose.connection.readyState), redisUp, process.uptime());
+  res.status(healthStatusCode(report)).json(report);
+});
 
 // testing route
 app.get("/test", (req: Request, res: Response) => {

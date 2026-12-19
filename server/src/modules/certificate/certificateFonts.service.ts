@@ -20,9 +20,13 @@ export type Script = "latin" | "arabic" | "devanagari";
 export type Weight = "regular" | "bold";
 
 // Allowed alongside any script: spaces, digits and common punctuation.
+// The ranges below contain real Unicode characters on purpose (NBSP, Arabic and Devanagari marks).
+// eslint-disable-next-line no-irregular-whitespace
 const NEUTRAL = /[\x20-\x40\x5B-\x60\x7B-\x7E\xA0-\xBF -⁯]/;
 const LATIN = /[A-Za-z\xC0-\xFF]/;
+// eslint-disable-next-line no-irregular-whitespace
 const ARABIC = /[؀-ۿݐ-ݿࢠ-ࣿﭐ-﷿ﹰ-﻿]/;
+// eslint-disable-next-line no-misleading-character-class
 const DEVANAGARI = /[ऀ-ॿ꣠-ꣿ᳐-᳿]/;
 const LATIN_ONLY = /^[\x20-\x7E\xA0-\xFF]*$/;
 

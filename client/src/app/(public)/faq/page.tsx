@@ -23,7 +23,7 @@ export default function FaqPage() {
 
         {!isLoading && faqItems.length === 0 && (
           <p className="mt-6 text-ink/70 dark:text-parchment/70">
-            No FAQ entries yet — add some from the admin dashboard once it's built.
+            No FAQ entries yet — add some from the admin dashboard once it&apos;s built.
           </p>
         )}
 

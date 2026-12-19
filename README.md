@@ -43,14 +43,14 @@ Server feature modules: `admin`, `analytics`, `assignment`, `certificate`, `comm
 
 ## Prerequisites
 
-- Node.js 18+ and npm
+- Node.js 20+ and npm (`nvm use` picks the version from `.nvmrc`)
 - MongoDB and Redis (run both locally with `docker compose up -d`, or use hosted services)
 - A Cloudinary account and SMTP credentials for e-mail
 
 ## Getting started
 
 ```bash
-npm install                 # root helper scripts (concurrently)
+npm install                 # root helper scripts and git hooks (husky, lint-staged, prettier)
 npm run install:all         # installs server, client and e2e dependencies
 npm run db:up               # optional: start MongoDB + Redis with Docker
 
@@ -85,11 +85,19 @@ More in [docs/database.md](docs/database.md).
 
 | Where | Command | What it does |
 |---|---|---|
-| root | `npm run dev` / `build` / `test` / `typecheck` | run the same script in server and client |
+| root | `npm run dev` / `build` / `test` / `typecheck` / `lint` | run the same script in server and client |
+| root | `npm run format` / `format:check` | Prettier over the source (see Code quality) |
 | server | `npm run dev` / `build` / `start` | develop, compile to `dist/`, run compiled |
 | server | `npm run seed`, `seed:stats`, `migrate:*` | seed data and one-off migrations (`src/scripts/`) |
 | server | `npm test` / `npm run test:api` | unit tests / live API tests |
 | client | `npm run dev` / `build` / `start` / `lint` / `test` | Next.js app |
+
+## Code quality
+
+- **Lint:** ESLint in both apps (`npm run lint` at the root, or inside `server/` / `client/`). Errors fail CI; the server's remaining `any` usage is reported as warnings so it stays visible.
+- **Format:** Prettier (`.prettierrc.json`) and `.editorconfig`. The code base was not reformatted in one go: a pre-commit hook (husky + lint-staged, installed by the root `npm install`) formats and lints the files you change, so files converge gradually.
+- **CI** (`.github/workflows/`): typecheck, lint and tests for server and client, a client build, visual tests, a CodeQL security scan, and an `npm audit` report. Dependabot opens weekly update PRs.
+- **Health check:** `GET /health` returns 200 when MongoDB and Redis answer and 503 otherwise (`GET /test` is a plain liveness check).
 
 ## Documentation
 

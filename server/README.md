@@ -10,7 +10,7 @@
    - `CLOUD_NAME`, `CLOUD_API_KEY`, `CLOUD_SECRET_KEY` — from your Cloudinary dashboard
    - `SMTP_MAIL`, `SMTP_PASSWORD` — a Gmail address + an **App Password** (not your real password; requires 2-step verification enabled on the Google account)
 3. `npm run dev` — starts the server on `http://localhost:8000` with hot reload
-4. Test it's alive: `GET http://localhost:8000/test`
+4. Test it's alive: `GET http://localhost:8000/test` (plain liveness) or `GET http://localhost:8000/health` (also checks MongoDB and Redis; 503 if either is down)
 
 ## Build for production
 

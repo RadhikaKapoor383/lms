@@ -85,13 +85,13 @@ export default function AboutPage() {
             <div className="space-y-4 text-ink/80 dark:text-parchment/80">
               <p>
                 Most of us have a long list of courses we started and never
-                finished. The problem is rarely motivation — it's that the
+                finished. The problem is rarely motivation — it&apos;s that the
                 material was scattered, unstructured, and easy to drop.
               </p>
               <p>
                 Ledger takes the opposite approach: fewer courses, each one a
                 complete path with a clear beginning, middle and end. The
-                name says it — a ledger keeps an honest record of what's
+                name says it — a ledger keeps an honest record of what&apos;s
                 actually been done.
               </p>
             </div>
@@ -119,7 +119,7 @@ export default function AboutPage() {
               <p className="mt-4 max-w-prose text-ink/80 dark:text-parchment/80">
                 Build a course with lessons, videos, files, quizzes and
                 assignments. Submitted courses are reviewed before they go
-                live, so learners can trust what's in the catalog — and your
+                live, so learners can trust what&apos;s in the catalog — and your
                 dashboard shows how your students are doing.
               </p>
               <Link
