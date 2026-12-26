@@ -82,10 +82,7 @@ const sampleCourses = [
     demoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
     status: "Published",
     thumbnail: { public_id: "", url: "" },
-    benefits: [
-      { title: "Real campaign templates" },
-      { title: "Access to private community" },
-    ],
+    benefits: [{ title: "Real campaign templates" }, { title: "Access to private community" }],
     prerequisites: [{ title: "None — start from zero" }],
     courseData: [
       {
@@ -196,7 +193,10 @@ const seed = async () => {
   // 3b. Create (or find) the sample departments, and put the demo instructor
   // in one (only if they have none yet - an admin's choice is kept).
   const departmentByName: Record<string, any> = {};
-  const departmentNames = new Set([DEMO_INSTRUCTOR_DEPARTMENT, ...sampleCourses.map((c) => c.department)]);
+  const departmentNames = new Set([
+    DEMO_INSTRUCTOR_DEPARTMENT,
+    ...sampleCourses.map((c) => c.department),
+  ]);
   for (const name of departmentNames) {
     let department = await DepartmentModel.findOne({ name });
     if (!department) {
@@ -246,6 +246,7 @@ const seed = async () => {
     const { courseData, ...courseFieldsNoLessons } = courseFields;
     const newCourse = await CourseModel.create({
       ...courseFieldsNoLessons,
+      status: courseFieldsNoLessons.status as "Published",
       category: category._id,
       department: department._id,
       instructor: owner,

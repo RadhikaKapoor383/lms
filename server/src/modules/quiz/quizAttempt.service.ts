@@ -1,3 +1,4 @@
+import type { Types } from "mongoose";
 import QuizAttemptModel from "./quizAttempt.model";
 import QuizStartModel from "./quizStart.model";
 import { IQuiz } from "./quiz.model";
@@ -14,7 +15,7 @@ import { QUIZ_GRACE_MS } from "./quizTiming.service";
 
 export const recordTimedOutAttempt = async (
   quiz: IQuiz,
-  studentId: unknown,
+  studentId: Types.ObjectId | string | undefined,
   startedAt: Date
 ) => {
   const attemptsUsed = await QuizAttemptModel.countDocuments({
@@ -44,7 +45,10 @@ export const recordTimedOutAttempt = async (
 //
 // The delete is atomic AND conditional on the deadline, so if several requests
 // arrive together only one of them gets the record - no double counting.
-export const settleExpiredStart = async (quiz: IQuiz, studentId: unknown): Promise<boolean> => {
+export const settleExpiredStart = async (
+  quiz: IQuiz,
+  studentId: Types.ObjectId | string | undefined
+): Promise<boolean> => {
   if (!quiz.timeLimitMinutes) return false;
 
   const cutoff = new Date(Date.now() - quiz.timeLimitMinutes * 60 * 1000 - QUIZ_GRACE_MS);

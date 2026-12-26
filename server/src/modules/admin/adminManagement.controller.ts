@@ -22,7 +22,7 @@ import {
   summarizeInstructor,
 } from "../analytics/adminStats.service";
 
-const IN_COURSE = ["active", "completed"]; // enrollment statuses still in the course
+const IN_COURSE: ("active" | "completed")[] = ["active", "completed"]; // enrollment statuses still in the course
 
 // A populated department as { _id, name }, or null when there is none.
 const publicDepartment = (d: any) => (d && d._id ? { _id: d._id, name: d.name } : null);
@@ -167,7 +167,10 @@ export const getInstructors = CatchAsyncError(
         success: true,
         instructors: instructors.map((i) => {
           const g = grouped.get(String(i._id)) || { courses: [], enrollments: [] };
-          const stats = summarizeInstructor(buildCourseStats(g.courses, g.enrollments), g.enrollments);
+          const stats = summarizeInstructor(
+            buildCourseStats(g.courses, g.enrollments),
+            g.enrollments
+          );
           return {
             _id: i._id,
             name: i.name,
@@ -314,11 +317,16 @@ export const assignCourseInstructor = CatchAsyncError(
         );
       }
 
-      logActivity(req, "course.assign_instructor", `Assigned "${course.name}" to ${instructor.name}`, {
-        courseId,
-        instructorId,
-        previousInstructorId,
-      });
+      logActivity(
+        req,
+        "course.assign_instructor",
+        `Assigned "${course.name}" to ${instructor.name}`,
+        {
+          courseId,
+          instructorId,
+          previousInstructorId,
+        }
+      );
 
       res.status(200).json({ success: true });
     } catch (error: any) {
@@ -343,10 +351,17 @@ export const getCourseApprovals = CatchAsyncError(
 
       const ids = pending.map((c) => c._id);
       const [moduleCounts, lessonCounts] = await Promise.all([
-        ModuleModel.aggregate([{ $match: { course: { $in: ids } } }, { $group: { _id: "$course", n: { $sum: 1 } } }]),
-        LessonModel.aggregate([{ $match: { course: { $in: ids } } }, { $group: { _id: "$course", n: { $sum: 1 } } }]),
+        ModuleModel.aggregate([
+          { $match: { course: { $in: ids } } },
+          { $group: { _id: "$course", n: { $sum: 1 } } },
+        ]),
+        LessonModel.aggregate([
+          { $match: { course: { $in: ids } } },
+          { $group: { _id: "$course", n: { $sum: 1 } } },
+        ]),
       ]);
-      const countOf = (rows: any[], id: any) => rows.find((r) => String(r._id) === String(id))?.n || 0;
+      const countOf = (rows: any[], id: any) =>
+        rows.find((r) => String(r._id) === String(id))?.n || 0;
 
       res.status(200).json({
         success: true,
@@ -356,7 +371,9 @@ export const getCourseApprovals = CatchAsyncError(
           description: c.description,
           level: c.level,
           category: c.category?.name,
-          instructor: c.instructor ? { _id: c.instructor._id, name: c.instructor.name, email: c.instructor.email } : null,
+          instructor: c.instructor
+            ? { _id: c.instructor._id, name: c.instructor.name, email: c.instructor.email }
+            : null,
           submittedAt: c.updatedAt,
           modules: countOf(moduleCounts, c._id),
           lessons: countOf(lessonCounts, c._id),

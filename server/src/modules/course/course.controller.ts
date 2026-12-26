@@ -5,11 +5,7 @@ import mongoose from "mongoose";
 
 import { CatchAsyncError } from "../../middleware/catchAsyncErrors";
 import ErrorHandler from "../../utils/ErrorHandler";
-import CourseModel, {
-  COURSE_STATUSES,
-  ENROLLMENT_MODES,
-  ICourse,
-} from "./course.model";
+import CourseModel, { COURSE_STATUSES, ENROLLMENT_MODES, ICourse } from "./course.model";
 import CategoryModel from "./category.model";
 import DepartmentModel from "./department.model";
 import userModel from "../user/user.model";
@@ -58,12 +54,13 @@ const isValidDepartmentId = async (id: any): Promise<boolean> => {
 // The code is hashed before it is saved (like a password) and the plain text is
 // thrown away. Clients can never send the hash themselves.
 // Returns an error message, or null if everything is fine.
-const prepareEnrollmentSettings = async (
-  data: Record<string, any>
-): Promise<string | null> => {
+const prepareEnrollmentSettings = async (data: Record<string, any>): Promise<string | null> => {
   delete data.enrollmentCodeHash;
 
-  if (data.enrollmentMode !== undefined && !(ENROLLMENT_MODES as readonly string[]).includes(data.enrollmentMode)) {
+  if (
+    data.enrollmentMode !== undefined &&
+    !(ENROLLMENT_MODES as readonly string[]).includes(data.enrollmentMode)
+  ) {
     return `Enrollment mode must be one of: ${ENROLLMENT_MODES.join(", ")}`;
   }
 
@@ -113,7 +110,11 @@ export const uploadCourse = CatchAsyncError(
         req.user?.role === "instructor"
           ? await userModel.findById(req.user._id).select("department").lean()
           : null;
-      const department = departmentForNewCourse(data.department, req.user?.role, own?.department as any);
+      const department = departmentForNewCourse(
+        data.department,
+        req.user?.role,
+        own?.department as any
+      );
       if (department) {
         if (!(await isValidDepartmentId(department))) {
           return next(new ErrorHandler("Choose a valid department", 400));
@@ -377,9 +378,7 @@ export const getCourseByUser = CatchAsyncError(
       const allowed = await hasCourseContentAccess(role, String(req.user?._id), courseId);
 
       if (!allowed) {
-        return next(
-          new ErrorHandler("You are not eligible to access this course", 404)
-        );
+        return next(new ErrorHandler("You are not eligible to access this course", 404));
       }
 
       const content = await buildCourseDataArray(courseId, false);
@@ -419,10 +418,9 @@ export const deleteCourse = CatchAsyncError(
       await QuizAttemptModel.deleteMany({ course: id });
       await ModuleModel.deleteMany({ course: id });
       await removeCourseMaterials(id);
-      await userModel.updateMany(
-        { "courses.courseId": id },
-        { $pull: { courses: { courseId: id } } } as any
-      );
+      await userModel.updateMany({ "courses.courseId": id }, {
+        $pull: { courses: { courseId: id } },
+      } as any);
 
       await redis.del(id);
       await redis.del("allCourses");
@@ -444,7 +442,7 @@ export const getAdminAllCourses = CatchAsyncError(
   async (req: Request, res: Response, next: NextFunction) => {
     try {
       const { status } = req.query;
-      const filter = status ? { status } : {};
+      const filter = status ? { status: String(status) as ICourse["status"] } : {};
       const courses = await CourseModel.find(filter)
         .populate("instructor", "name email")
         .populate("category", "name")
@@ -493,11 +491,7 @@ export const updateCourseStatus = CatchAsyncError(
         return next(new ErrorHandler("Course not found", 404));
       }
 
-      const course = await CourseModel.findByIdAndUpdate(
-        id,
-        { status },
-        { new: true }
-      );
+      const course = await CourseModel.findByIdAndUpdate(id, { status }, { new: true });
 
       if (!course) {
         return next(new ErrorHandler("Course not found", 404));
@@ -526,12 +520,10 @@ export const updateCourseStatus = CatchAsyncError(
       await redis.del(id);
       await redis.del("allCourses");
 
-      logActivity(
-        req,
-        "course.status_change",
-        `Changed "${course.name}" status to ${status}`,
-        { courseId: id, status }
-      );
+      logActivity(req, "course.status_change", `Changed "${course.name}" status to ${status}`, {
+        courseId: id,
+        status,
+      });
 
       res.status(200).json({ success: true, course });
     } catch (error: any) {
@@ -563,7 +555,9 @@ export const submitCourseForApproval = CatchAsyncError(
       // Don't send admins an empty shell to review.
       const lessonCount = await LessonModel.countDocuments({ course: id });
       if (lessonCount === 0) {
-        return next(new ErrorHandler("Add at least one lesson before submitting for approval", 400));
+        return next(
+          new ErrorHandler("Add at least one lesson before submitting for approval", 400)
+        );
       }
 
       // An admin can turn approval off platform-wide: then "submit" publishes.
