@@ -240,9 +240,7 @@ export const submitAssignment = CatchAsyncError(
       });
 
       if (existing && !assignment.allowResubmission) {
-        return next(
-          new ErrorHandler("This assignment doesn't allow resubmission", 409)
-        );
+        return next(new ErrorHandler("This assignment doesn't allow resubmission", 409));
       }
 
       const isLate = new Date() > new Date(assignment.deadline);
@@ -264,7 +262,7 @@ export const submitAssignment = CatchAsyncError(
       );
 
       await NotificationModel.create({
-        userId: assignment.instructor,
+        userId: assignment.instructor?.toString(),
         title: "New assignment submission",
         message: `${req.user?.name} submitted "${assignment.title}"`,
         link: `/instructor/assignments/${assignment._id}/submissions`,
@@ -294,7 +292,8 @@ export const gradeSubmission = CatchAsyncError(
         return next(new ErrorHandler("marks is required", 400));
       }
 
-      const assignment = await AssignmentModel.findById(assignmentId).select("maxMarks title course");
+      const assignment =
+        await AssignmentModel.findById(assignmentId).select("maxMarks title course");
       if (!assignment) {
         return next(new ErrorHandler("Assignment not found", 404));
       }

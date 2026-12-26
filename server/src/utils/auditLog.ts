@@ -10,7 +10,7 @@ export const logActivity = (
   meta?: Record<string, any>
 ) => {
   AuditLogModel.create({
-    userId: req.user?._id,
+    userId: req.user?._id?.toString(),
     userName: req.user?.name || "Unknown",
     action,
     targetLabel,

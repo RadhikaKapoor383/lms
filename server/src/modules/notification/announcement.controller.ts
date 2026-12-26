@@ -41,7 +41,7 @@ export const createAnnouncement = CatchAsyncError(
       const announcement = await AnnouncementModel.create({
         title,
         message,
-        createdBy: req.user?._id,
+        createdBy: String(req.user?._id),
       });
 
       logActivity(req, "announcement.create", `Posted announcement "${title}"`, {
@@ -72,9 +72,7 @@ export const deleteAnnouncement = CatchAsyncError(
         announcementId: id,
       });
 
-      res
-        .status(200)
-        .json({ success: true, message: "Announcement deleted successfully" });
+      res.status(200).json({ success: true, message: "Announcement deleted successfully" });
     } catch (error: any) {
       return next(new ErrorHandler(error.message, 500));
     }
@@ -111,7 +109,7 @@ export const createCourseAnnouncement = CatchAsyncError(
         title,
         message,
         course: courseId,
-        createdBy: req.user?._id,
+        createdBy: String(req.user?._id),
         authorName: req.user?.name,
       });
 
@@ -145,11 +143,7 @@ export const getCourseAnnouncements = CatchAsyncError(
         return next(new ErrorHandler("Invalid course id", 400));
       }
 
-      const allowed = await hasCourseContentAccess(
-        req.user?.role,
-        String(req.user?._id),
-        courseId
-      );
+      const allowed = await hasCourseContentAccess(req.user?.role, String(req.user?._id), courseId);
       if (!allowed) {
         return next(new ErrorHandler("You are not eligible to access this course", 404));
       }

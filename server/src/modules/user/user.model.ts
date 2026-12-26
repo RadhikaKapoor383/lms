@@ -111,17 +111,16 @@ userSchema.set("toJSON", {
 });
 
 // Hash password before saving (only if it was modified)
-userSchema.pre<IUser>("save", async function (next) {
+userSchema.pre<IUser>("save", async function () {
   // Sign-up hashes the password before it travels in the activation token, so
   // it must not be hashed a second time when the account is finally created.
   if (this.$locals?.passwordAlreadyHashed) {
-    return next();
+    return;
   }
   if (!this.isModified("password") || !this.password) {
-    return next();
+    return;
   }
   this.password = await bcrypt.hash(this.password, 10);
-  next();
 });
 
 userSchema.methods.SignAccessToken = function (): string {
@@ -138,9 +137,7 @@ userSchema.methods.SignRefreshToken = function (): string {
   });
 };
 
-userSchema.methods.comparePassword = async function (
-  enteredPassword: string
-): Promise<boolean> {
+userSchema.methods.comparePassword = async function (enteredPassword: string): Promise<boolean> {
   if (!this.password) return false;
   return await bcrypt.compare(enteredPassword, this.password);
 };

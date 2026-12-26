@@ -91,10 +91,16 @@ export const createQuiz = CatchAsyncError(
       ) {
         return next(new ErrorHandler("Time limit must be 0 to 600 minutes", 400));
       }
-      if (maxAttempts !== undefined && !(Number.isInteger(maxAttempts) && maxAttempts >= 1 && maxAttempts <= 20)) {
+      if (
+        maxAttempts !== undefined &&
+        !(Number.isInteger(maxAttempts) && maxAttempts >= 1 && maxAttempts <= 20)
+      ) {
         return next(new ErrorHandler("Attempts must be a whole number from 1 to 20", 400));
       }
-      if (passingScore !== undefined && !(typeof passingScore === "number" && passingScore >= 0 && passingScore <= 100)) {
+      if (
+        passingScore !== undefined &&
+        !(typeof passingScore === "number" && passingScore >= 0 && passingScore <= 100)
+      ) {
         return next(new ErrorHandler("Passing score must be between 0 and 100", 400));
       }
 
@@ -138,45 +144,45 @@ export const createQuiz = CatchAsyncError(
 
 // ------------------- Edit (admin, or the owning instructor) -------------------
 
-export const editQuiz = CatchAsyncError(
-  async (req: Request, res: Response, next: NextFunction) => {
-    try {
-      const {
-        title,
-        description,
-        questions,
-        timeLimitMinutes,
-        maxAttempts,
-        passingScore,
-        randomizeQuestions,
-        showResultsImmediately,
-      } = req.body;
+export const editQuiz = CatchAsyncError(async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    const {
+      title,
+      description,
+      questions,
+      timeLimitMinutes,
+      maxAttempts,
+      passingScore,
+      randomizeQuestions,
+      showResultsImmediately,
+    } = req.body;
 
-      const quiz = await QuizModel.findByIdAndUpdate(
-        req.params.id,
-        {
-          ...(title !== undefined && { title }),
-          ...(description !== undefined && { description }),
-          ...(questions !== undefined && { questions }),
-          ...(timeLimitMinutes !== undefined && { timeLimitMinutes }),
-          ...(maxAttempts !== undefined && { maxAttempts }),
-          ...(passingScore !== undefined && { passingScore }),
-          ...(randomizeQuestions !== undefined && { randomizeQuestions: !!randomizeQuestions }),
-          ...(showResultsImmediately !== undefined && { showResultsImmediately: !!showResultsImmediately }),
-        },
-        { new: true, runValidators: true }
-      );
+    const quiz = await QuizModel.findByIdAndUpdate(
+      req.params.id,
+      {
+        ...(title !== undefined && { title }),
+        ...(description !== undefined && { description }),
+        ...(questions !== undefined && { questions }),
+        ...(timeLimitMinutes !== undefined && { timeLimitMinutes }),
+        ...(maxAttempts !== undefined && { maxAttempts }),
+        ...(passingScore !== undefined && { passingScore }),
+        ...(randomizeQuestions !== undefined && { randomizeQuestions: !!randomizeQuestions }),
+        ...(showResultsImmediately !== undefined && {
+          showResultsImmediately: !!showResultsImmediately,
+        }),
+      },
+      { new: true, runValidators: true }
+    );
 
-      if (!quiz) {
-        return next(new ErrorHandler("Quiz not found", 404));
-      }
-
-      res.status(200).json({ success: true, quiz });
-    } catch (error: any) {
-      return next(new ErrorHandler(error.message, 500));
+    if (!quiz) {
+      return next(new ErrorHandler("Quiz not found", 404));
     }
+
+    res.status(200).json({ success: true, quiz });
+  } catch (error: any) {
+    return next(new ErrorHandler(error.message, 500));
   }
-);
+});
 
 // ------------------- Delete (admin, or the owning instructor) -------------------
 
@@ -252,49 +258,46 @@ export const getCourseQuizzes = CatchAsyncError(
 // student: sanitized (no isCorrect), question order possibly shuffled, plus
 // how many attempts they have left.
 
-export const getQuiz = CatchAsyncError(
-  async (req: Request, res: Response, next: NextFunction) => {
-    try {
-      const quiz = await QuizModel.findById(req.params.id);
-      if (!quiz) {
-        return next(new ErrorHandler("Quiz not found", 404));
-      }
-
-      const isOwner =
-        req.user?.role === "admin" || String(quiz.instructor) === String(req.user?._id);
-
-      if (isOwner) {
-        return res.status(200).json({ success: true, quiz });
-      }
-
-      const allowed = await hasCourseContentAccess(
-        req.user?.role,
-        String(req.user?._id),
-        String(quiz.course)
-      );
-      if (!allowed) {
-        return next(new ErrorHandler("You are not eligible to access this course", 404));
-      }
-
-      // An attempt whose time ran out while the student was away counts as used.
-      await settleExpiredStart(quiz, req.user?._id);
-
-      const attemptsUsed = await QuizAttemptModel.countDocuments({
-        quiz: quiz._id,
-        student: req.user?._id,
-      });
-
-      res.status(200).json({
-        success: true,
-        quiz: sanitizeQuizForStudent(quiz),
-        attemptsUsed,
-        attemptsRemaining: Math.max(0, quiz.maxAttempts - attemptsUsed),
-      });
-    } catch (error: any) {
-      return next(new ErrorHandler(error.message, 500));
+export const getQuiz = CatchAsyncError(async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    const quiz = await QuizModel.findById(req.params.id);
+    if (!quiz) {
+      return next(new ErrorHandler("Quiz not found", 404));
     }
+
+    const isOwner = req.user?.role === "admin" || String(quiz.instructor) === String(req.user?._id);
+
+    if (isOwner) {
+      return res.status(200).json({ success: true, quiz });
+    }
+
+    const allowed = await hasCourseContentAccess(
+      req.user?.role,
+      String(req.user?._id),
+      String(quiz.course)
+    );
+    if (!allowed) {
+      return next(new ErrorHandler("You are not eligible to access this course", 404));
+    }
+
+    // An attempt whose time ran out while the student was away counts as used.
+    await settleExpiredStart(quiz, req.user?._id);
+
+    const attemptsUsed = await QuizAttemptModel.countDocuments({
+      quiz: quiz._id,
+      student: req.user?._id,
+    });
+
+    res.status(200).json({
+      success: true,
+      quiz: sanitizeQuizForStudent(quiz),
+      attemptsUsed,
+      attemptsRemaining: Math.max(0, quiz.maxAttempts - attemptsUsed),
+    });
+  } catch (error: any) {
+    return next(new ErrorHandler(error.message, 500));
   }
-);
+});
 
 // ------------------- Student: start an attempt (server records the clock) -------------------
 // The time limit is enforced from the start time stored here, never from
@@ -339,8 +342,7 @@ export const startQuizAttempt = CatchAsyncError(
       // Still running = it exists AND (no time limit OR the limit hasn't passed).
       // A stale record from an abandoned attempt is replaced below.
       const stillRunning =
-        !!existing &&
-        (limitMs === 0 || Date.now() < existing.startedAt.getTime() + limitMs);
+        !!existing && (limitMs === 0 || Date.now() < existing.startedAt.getTime() + limitMs);
 
       let start = existing;
       if (!stillRunning) {
@@ -404,7 +406,8 @@ export const submitQuizAttempt = CatchAsyncError(
         res.status(201).json({
           success: true,
           timedOut: true,
-          message: "Time ran out before this was submitted, so the attempt counted with a score of 0.",
+          message:
+            "Time ran out before this was submitted, so the attempt counted with a score of 0.",
           attempt: quiz.showResultsImmediately
             ? attempt
             : { _id: attempt._id, submittedAt: attempt.submittedAt, timedOut: true },
@@ -421,7 +424,10 @@ export const submitQuizAttempt = CatchAsyncError(
           submittedAt: { $gt: new Date(Date.now() - 60 * 1000) },
         }).sort({ _id: -1 });
         if (recent) {
-          const used = await QuizAttemptModel.countDocuments({ quiz: quizId, student: req.user?._id });
+          const used = await QuizAttemptModel.countDocuments({
+            quiz: quizId,
+            student: req.user?._id,
+          });
           return timedOutResponse(recent, used);
         }
         return next(new ErrorHandler("Start the quiz before submitting", 400));
@@ -447,15 +453,15 @@ export const submitQuizAttempt = CatchAsyncError(
       const answers = rawAnswers
         .filter((a) => a && typeof a === "object" && typeof a.questionId === "string")
         .map((a) => ({
-        questionId: a.questionId,
-        selectedOptionIndexes: Array.isArray(a.selectedOptionIndexes)
-          ? a.selectedOptionIndexes.filter((i) => Number.isInteger(i))
-          : [],
-        textAnswer:
-          typeof a.textAnswer === "string"
-            ? a.textAnswer.slice(0, MAX_TEXT_ANSWER_LENGTH)
-            : undefined,
-      }));
+          questionId: a.questionId,
+          selectedOptionIndexes: Array.isArray(a.selectedOptionIndexes)
+            ? a.selectedOptionIndexes.filter((i) => Number.isInteger(i))
+            : [],
+          textAnswer:
+            typeof a.textAnswer === "string"
+              ? a.textAnswer.slice(0, MAX_TEXT_ANSWER_LENGTH)
+              : undefined,
+        }));
       const answerByQuestion = new Map(answers.map((a) => [String(a.questionId), a]));
 
       let score = 0;
@@ -471,9 +477,7 @@ export const submitQuizAttempt = CatchAsyncError(
           isCorrect = isShortAnswerCorrect(given?.textAnswer, question.acceptedAnswers || []);
         } else {
           const correctIndexes = new Set(
-            question.options
-              .map((o, i) => (o.isCorrect ? i : -1))
-              .filter((i) => i !== -1)
+            question.options.map((o, i) => (o.isCorrect ? i : -1)).filter((i) => i !== -1)
           );
           isCorrect = isChoiceCorrect(new Set(given?.selectedOptionIndexes || []), correctIndexes);
         }
@@ -500,7 +504,7 @@ export const submitQuizAttempt = CatchAsyncError(
 
       if (passed) {
         await NotificationModel.create({
-          userId: req.user?._id,
+          userId: String(req.user?._id),
           title: "Quiz passed",
           message: `You passed "${quiz.title}" with ${Math.round(percentage)}%`,
           link: `/course-access/${quiz.course}/quizzes`,
