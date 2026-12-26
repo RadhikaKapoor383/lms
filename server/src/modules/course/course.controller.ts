@@ -478,11 +478,11 @@ export const getInstructorCourses = CatchAsyncError(
 export const updateCourseStatus = CatchAsyncError(
   async (req: Request, res: Response, next: NextFunction) => {
     try {
-      const { status } = req.body;
+      const status = COURSE_STATUSES.find((s) => s === req.body.status);
       const reason = String(req.body.reason || "").trim();
       const { id } = req.params;
 
-      if (!COURSE_STATUSES.includes(status)) {
+      if (!status) {
         return next(new ErrorHandler("Invalid course status", 400));
       }
 
