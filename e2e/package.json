@@ -12,7 +12,7 @@
   },
   "devDependencies": {
     "@playwright/test": "^1.66.0",
-    "mongodb": "^6.10.0"
+    "mongodb": "^8.0.0"
   },
   "engines": {
     "node": ">=20"
