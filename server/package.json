@@ -18,6 +18,7 @@
     "test:api": "vitest run --config vitest.api.config.ts",
     "typecheck": "tsc --noEmit",
     "seed:stats": "ts-node-dev --transpile-only src/scripts/seed/seedStats.ts",
+    "seed:catalog": "ts-node-dev --transpile-only src/scripts/seed/seedCatalog.ts",
     "lint": "eslint src tests",
     "lint:fix": "eslint src tests --fix"
   },
