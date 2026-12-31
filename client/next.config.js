@@ -8,12 +8,10 @@ const nextConfig = {
       },
     ],
   },
-  async rewrites() {
+    async rewrites() {
+    const backend = process.env.BACKEND_URL || "http://localhost:8000";
     return [
-      {
-        source: "/api/v1/:path*",
-        destination: `${process.env.BACKEND_URL}/api/v1/:path*`,
-      },
+      { source: "/api/v1/:path*", destination: `${backend}/api/v1/:path*` },
     ];
   },
 };
