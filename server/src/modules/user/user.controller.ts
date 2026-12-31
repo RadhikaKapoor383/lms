@@ -145,7 +145,10 @@ export const registrationUser = CatchAsyncError(
           activationToken: activationToken.token,
         });
       } catch (error: any) {
-        return next(new ErrorHandler(error.message, 400));
+        console.error("Activation email failed:", error);
+        return next(
+          new ErrorHandler("Could not send the activation email. Please try again.", 400)
+        );
       }
     } catch (error: any) {
       return next(new ErrorHandler(error.message, 400));
@@ -611,8 +614,8 @@ export const requestEmailChange = CatchAsyncError(
         message: `We sent a code to ${parsed.newEmail}`,
       });
     } catch (error: any) {
-      console.error("Activation email failed:", error);
-      return next(new ErrorHandler("Could not send the activation email. Please try again.", 400));
+      console.error("Email change failed:", error);
+      return next(new ErrorHandler("Could not send the verification code. Please try again.", 400));
     }
   }
 );

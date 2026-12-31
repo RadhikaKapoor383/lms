@@ -1,4 +1,3 @@
-import nodemailer, { Transporter } from "nodemailer";
 import ejs from "ejs";
 import path from "path";
 import dotenv from "dotenv";
@@ -11,31 +10,31 @@ interface EmailOptions {
   data: { [key: string]: any };
 }
 
-const sendMail = async (options: EmailOptions): Promise<void> => {
-  const transporter: Transporter = nodemailer.createTransport({
-    host: process.env.SMTP_HOST,
-    port: parseInt(process.env.SMTP_PORT || "587"),
-    service: process.env.SMTP_SERVICE,
-    auth: {
-      user: process.env.SMTP_MAIL,
-      pass: process.env.SMTP_PASSWORD,
-    },
-  });
-
-  const { email, subject, template, data } = options;
-
+// Sends through Brevo's HTTPS API: hosts such as Railway block the SMTP ports
+// on their smaller plans.
+const sendMail = async ({ email, subject, template, data }: EmailOptions): Promise<void> => {
   const templatePath = path.join(__dirname, "../../templates/mails", template);
-
   const html: string = await ejs.renderFile(templatePath, data);
 
-  const mailOptions = {
-    from: process.env.SMTP_MAIL,
-    to: email,
-    subject,
-    html,
-  };
+  const response = await fetch("https://api.brevo.com/v3/smtp/email", {
+    method: "POST",
+    headers: {
+      "api-key": process.env.BREVO_API_KEY as string,
+      "content-type": "application/json",
+    },
+    body: JSON.stringify({
+      sender: { name: "Ledger", email: process.env.SMTP_MAIL },
+      to: [{ email }],
+      subject,
+      htmlContent: html,
+    }),
+    signal: AbortSignal.timeout(10000),
+  });
 
-  await transporter.sendMail(mailOptions);
+  if (!response.ok) {
+    console.error("Brevo error:", response.status, await response.text());
+    throw new Error("Could not send the email. Please try again.");
+  }
 };
 
 export default sendMail;
