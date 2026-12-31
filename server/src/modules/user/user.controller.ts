@@ -12,12 +12,7 @@ import userModel, { IUser, USER_ROLES } from "./user.model";
 import ErrorHandler from "../../utils/ErrorHandler";
 import { CatchAsyncError } from "../../middleware/catchAsyncErrors";
 import sendMail from "../../utils/sendMail";
-import {
-  buildAuthTokens,
-  describeSession,
-  sendToken,
-  tokenLifetimes,
-} from "../../utils/jwt";
+import { buildAuthTokens, describeSession, sendToken, tokenLifetimes } from "../../utils/jwt";
 import {
   endSession,
   getSessionLimits,
@@ -29,12 +24,7 @@ import {
 import { redis } from "../../utils/redis";
 import { logActivity } from "../../utils/auditLog";
 import { validatePassword } from "../../utils/passwordPolicy";
-import {
-  clearRateLimit,
-  hashKeyPart,
-  hitRateLimit,
-  isRateLimited,
-} from "../../utils/rateLimit";
+import { clearRateLimit, hashKeyPart, hitRateLimit, isRateLimited } from "../../utils/rateLimit";
 import {
   RESET_EXPIRE_MINUTES,
   buildResetUrl,
@@ -45,11 +35,7 @@ import {
 } from "./passwordReset.service";
 import { notifyUser, notifyUsers } from "../notification/notification.service";
 import { getSettings } from "../admin/settings.service";
-import {
-  EMAIL_PATTERN,
-  parseEmailChangeRequest,
-  parseProfileUpdate,
-} from "./profile.service";
+import { EMAIL_PATTERN, parseEmailChangeRequest, parseProfileUpdate } from "./profile.service";
 import { checkCodeToken, createCodeToken } from "./verificationCode.service";
 
 // ------------------- Registration -------------------
@@ -72,9 +58,7 @@ interface IActivationPayload {
   user: { name: string; email: string; passwordHash: string };
 }
 
-export const createActivationToken = async (
-  user: IRegistrationBody
-): Promise<IActivationToken> => {
+export const createActivationToken = async (user: IRegistrationBody): Promise<IActivationToken> => {
   const passwordHash = await bcrypt.hash(user.password, 10);
   const { token, code } = createCodeToken<IActivationPayload>(
     { user: { name: user.name, email: user.email, passwordHash } },
@@ -95,8 +79,7 @@ const tooManyRequests = (what: string, retryAfterSeconds: number) => {
 
 // IP is only a coarse second line of defence (behind a proxy it needs
 // TRUST_PROXY to be right - see app.ts), so its limits are generous.
-const ipKeyPart = (req: Request): string | null =>
-  req.ip ? hashKeyPart(req.ip) : null;
+const ipKeyPart = (req: Request): string | null => (req.ip ? hashKeyPart(req.ip) : null);
 
 export const registrationUser = CatchAsyncError(
   async (req: Request, res: Response, next: NextFunction) => {
@@ -124,7 +107,9 @@ export const registrationUser = CatchAsyncError(
         60 * 60
       );
       if (!emailLimit.allowed) {
-        return next(tooManyRequests("sign-up attempts for this email", emailLimit.retryAfterSeconds));
+        return next(
+          tooManyRequests("sign-up attempts for this email", emailLimit.retryAfterSeconds)
+        );
       }
       const ipPart = ipKeyPart(req);
       if (ipPart) {
@@ -314,7 +299,10 @@ export const loginUser = CatchAsyncError(
 
       if (user.isActive === false) {
         return next(
-          new ErrorHandler("This account has been deactivated. Please contact an administrator.", 403)
+          new ErrorHandler(
+            "This account has been deactivated. Please contact an administrator.",
+            403
+          )
         );
       }
 
@@ -330,7 +318,10 @@ export const loginUser = CatchAsyncError(
       }
       if (user.approvalStatus === "rejected") {
         return next(
-          new ErrorHandler("Your registration was not approved. Please contact an administrator.", 403)
+          new ErrorHandler(
+            "Your registration was not approved. Please contact an administrator.",
+            403
+          )
         );
       }
 
@@ -536,7 +527,7 @@ export const updateUserInfo = CatchAsyncError(
       const { email } = (req.body ?? {}) as IUpdateUserInfo;
       if (typeof email === "string" && email.trim() !== user.email) {
         return next(
-          new ErrorHandler("Use \"Change email\" to change your email - it needs to be verified", 400)
+          new ErrorHandler('Use "Change email" to change your email - it needs to be verified', 400)
         );
       }
 
@@ -620,7 +611,8 @@ export const requestEmailChange = CatchAsyncError(
         message: `We sent a code to ${parsed.newEmail}`,
       });
     } catch (error: any) {
-      return next(new ErrorHandler(error.message, 400));
+      console.error("Activation email failed:", error);
+      return next(new ErrorHandler("Could not send the activation email. Please try again.", 400));
     }
   }
 );
@@ -728,9 +720,7 @@ export const updatePassword = CatchAsyncError(
         return next(new ErrorHandler("New password must be different from the old one", 400));
       }
 
-      const user = await userModel
-        .findById(req.user?._id)
-        .select("+password");
+      const user = await userModel.findById(req.user?._id).select("+password");
 
       if (!user || !user.password) {
         return next(new ErrorHandler("Invalid user", 400));
@@ -780,9 +770,7 @@ export const updateUserRole = CatchAsyncError(
 
       // 1. Only the roles we actually define are allowed
       if (!(USER_ROLES as readonly string[]).includes(role)) {
-        return next(
-          new ErrorHandler(`Role must be one of: ${USER_ROLES.join(", ")}`, 400)
-        );
+        return next(new ErrorHandler(`Role must be one of: ${USER_ROLES.join(", ")}`, 400));
       }
 
       if (!mongoose.Types.ObjectId.isValid(id)) {
