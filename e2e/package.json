@@ -11,7 +11,7 @@
     "test:visual:update": "playwright test -c playwright.visual.config.ts --update-snapshots"
   },
   "devDependencies": {
-    "@playwright/test": "^1.66.0",
+    "@playwright/test": "^1.66.1",
     "mongodb": "^8.0.0"
   },
   "engines": {
